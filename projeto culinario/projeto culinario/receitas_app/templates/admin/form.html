@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} - Receitas Culinárias{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="form-container">
+            <h1>{{ titulo }}</h1>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <fieldset>
+                    <legend>Informações da Receita</legend>
+                    <div class="form-group">
+                        {{ recipe_form.title.label_tag }}
+                        {{ recipe_form.title }}
+                        {% if recipe_form.title.errors %}
+                        <span class="error">{{ recipe_form.title.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ recipe_form.category.label_tag }}
+                        {{ recipe_form.category }}
+                        {% if recipe_form.category.errors %}
+                        <span class="error">{{ recipe_form.category.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ recipe_form.description.label_tag }}
+                        {{ recipe_form.description }}
+                        {% if recipe_form.description.errors %}
+                        <span class="error">{{ recipe_form.description.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            {{ recipe_form.prep_time.label_tag }}
+                            {{ recipe_form.prep_time }}
+                            {% if recipe_form.prep_time.errors %}
+                            <span class="error">{{ recipe_form.prep_time.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ recipe_form.image_url.label_tag }}
+                            {{ recipe_form.image_url }}
+                            {% if recipe_form.image_url.errors %}
+                            <span class="error">{{ recipe_form.image_url.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ingredientes</legend>
+                    {{ ingredient_formset.management_form }}
+                    {% for form in ingredient_formset %}
+                    <div class="form-row ingredient-row">
+                        {{ form.name }}
+                        {{ form.quantity }}
+                    </div>
+                    {% endfor %}
+                </fieldset>
+
+                <fieldset>
+                    <legend>Modo de Preparo</legend>
+                    {{ instruction_formset.management_form }}
+                    {% for form in instruction_formset %}
+                    <div class="form-row instruction-row">
+                        {{ form.step_number }}
+                        {{ form.description }}
+                    </div>
+                    {% endfor %}
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar Receita</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

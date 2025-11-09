@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ recipe.title }} - Receitas Culinárias{% endblock %}
+
+{% block content %}
+<section class="recipe-detail">
+    <div class="container">
+        <a href="javascript:history.back()" class="btn-back">← Voltar</a>
+        
+        <div class="recipe-header">
+            <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}" class="recipe-large-image">
+            <div class="recipe-info">
+                <h1>{{ recipe.title }}</h1>
+                <span class="category-badge">{{ recipe.category.name }}</span>
+                <p class="prep-time">⏱️ Tempo de preparo: {{ recipe.prep_time }} minutos</p>
+                <p class="description">{{ recipe.description }}</p>
+            </div>
+        </div>
+
+        <div class="recipe-content">
+            <div class="ingredients">
+                <h2>Ingredientes</h2>
+                <ul>
+                    {% for ingredient in ingredients %}
+                    <li>{{ ingredient.quantity }} - {{ ingredient.name }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="instructions">
+                <h2>Modo de Preparo</h2>
+                <ol>
+                    {% for instruction in instructions %}
+                    <li>
+                        <strong>Passo {{ instruction.step_number }}:</strong> {{ instruction.description }}
+                    </li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

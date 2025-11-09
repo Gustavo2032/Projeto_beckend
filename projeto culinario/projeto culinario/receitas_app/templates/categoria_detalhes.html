@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Receitas Culinárias{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <h1>{{ category.name }} {{ category.icon }}</h1>
+        
+        {% if recipes %}
+        <div class="recipes-grid">
+            {% for recipe in recipes %}
+            <div class="recipe-card">
+                <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}" class="recipe-image">
+                <div class="recipe-content">
+                    <h3>{{ recipe.title }}</h3>
+                    <p class="prep-time">⏱️ {{ recipe.prep_time }} min</p>
+                    <p>{{ recipe.description|truncatewords:20 }}</p>
+                    <a href="{% url 'receita_detalhes' recipe.id %}" class="btn">Ver Detalhes</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-recipes">Nenhuma receita encontrada nesta categoria.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

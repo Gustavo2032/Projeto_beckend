@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultados - Receitas Culinárias{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <h1>Resultados de Busca</h1>
+        <p class="search-query">Você buscou por: <strong>{{ query }}</strong></p>
+        
+        {% if recipes %}
+        <div class="recipes-grid">
+            {% for recipe in recipes %}
+            <div class="recipe-card">
+                <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}" class="recipe-image">
+                <div class="recipe-content">
+                    <h3>{{ recipe.title }}</h3>
+                    <span class="category-badge">{{ recipe.category.name }}</span>
+                    <p class="prep-time">⏱️ {{ recipe.prep_time }} min</p>
+                    <p>{{ recipe.description|truncatewords:20 }}</p>
+                    <a href="{% url 'receita_detalhes' recipe.id %}" class="btn">Ver Detalhes</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-recipes">Nenhuma receita encontrada. Tente outra busca!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

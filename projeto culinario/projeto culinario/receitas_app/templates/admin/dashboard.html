@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Admin - Receitas Culinárias{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Dashboard Administrativo</h1>
+            <div class="admin-actions">
+                <p>Bem-vindo, <strong>{{ request.user.username }}</strong></p>
+                <a href="{% url 'admin_nova_receita' %}" class="btn btn-primary">+ Nova Receita</a>
+                <a href="{% url 'admin_logout' %}" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+
+        {% if recipes %}
+        <table class="recipes-table">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Categoria</th>
+                    <th>Tempo (min)</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for recipe in recipes %}
+                <tr>
+                    <td>{{ recipe.title }}</td>
+                    <td>{{ recipe.category.name }}</td>
+                    <td>{{ recipe.prep_time }}</td>
+                    <td>{{ recipe.created_at|date:"d/m/Y" }}</td>
+                    <td class="actions">
+                        <a href="{% url 'admin_editar_receita' recipe.id %}" class="btn-edit">Editar</a>
+                        <a href="{% url 'admin_deletar_receita' recipe.id %}" class="btn-delete">Deletar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-recipes">Nenhuma receita cadastrada ainda.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
